@@ -239,7 +239,14 @@
       .table-print {
         border: 1px solid #cbd5e1 !important;
       }
-      .table-print th, .table-print td {
+      .table-print th {
+        border: 1px solid #cbd5e1 !important;
+        padding: 2px 4px !important;
+        /* Increased table header font size by 2px (approx 7.5pt + ~1.5pt/2px -> ~9pt) */
+        font-size: 9pt !important;
+        font-family: 'Courier New', Courier, monospace !important;
+      }
+      .table-print td {
         border: 1px solid #cbd5e1 !important;
         padding: 2px 4px !important;
         font-size: 7.5pt !important;
@@ -252,7 +259,7 @@
         object-fit: contain;
       }
 
-      /* Increased Company Address and Phone Number Font Size (+1 size) */
+      /* Increased Company Address and Phone Number Font Size (+1 size + increased phone number font size by 1px) */
       .print-branch-address {
         font-size: 8pt !important;
         color: #000000 !important;
@@ -264,6 +271,12 @@
         font-size: 8pt !important;
         line-height: 1.1 !important;
       }
+      .print-branch-contact {
+        font-size: 9pt !important; /* Increased phone number size by 1px equivalent */
+        font-family: 'Courier New', Courier, monospace; 
+        color: #000000; 
+        font-weight: 600;
+      }
 
       /* Decreased Customer info font sizes (-1 size from 10.5pt to 10pt) */
       .print-customer-details-box {
@@ -273,6 +286,11 @@
       }
       .print-client-phone {
         font-family: 'Courier New', Courier, monospace !important;
+      }
+
+      /* Printable Special Note Block - Semi Bold */
+      .print-note-block {
+        font-weight: 600 !important;
       }
     }
   </style>
@@ -501,8 +519,8 @@
                 <input type="text" id="clientName" class="form-control" placeholder="Walk-in / Online Client" oninput="syncPrintData()">
               </div>
               <div class="col-md-4">
-                <label class="form-label fw-bold small text-uppercase" style="font-size: 0.7rem; color: var(--text-muted);">Customer Contact / Phone (11 Digits)</label>
-                <input type="tel" id="clientPhone" class="form-control" placeholder="01XXXXXXXXX" maxlength="11" oninput="handlePhoneInput(this)">
+                <label class="form-label fw-bold small text-uppercase" style="font-size: 0.7rem; color: var(--text-muted);">Customer Contact / Phone</label>
+                <input type="tel" id="clientPhone" class="form-control" placeholder="Phone Number" oninput="handlePhoneInput(this)">
               </div>
               <div class="col-md-4">
                 <label class="form-label fw-bold small text-uppercase" style="font-size: 0.7rem; color: var(--text-muted);">Customer Address</label>
@@ -786,9 +804,9 @@
                   </div>
                   <span class="reprint-tag-display d-none reprint-stamp">REPRINTED</span>
                 </div>
-                <!-- Company Address & Phone Number (Increased font sizes) -->
+                <!-- Company Address & Phone Number -->
                 <p class="mb-0 print-branch-address">Branch Address</p>
-                <p class="mb-0 text-dark print-branch-contact-line"><strong>Ph:</strong> <span class="print-branch-contact" style="font-family: 'Courier New', Courier, monospace; color: #000000; font-weight: 600;">-</span></p>
+                <p class="mb-0 text-dark print-branch-contact-line"><strong>Ph:</strong> <span class="print-branch-contact">-</span></p>
               </div>
             </div>
 
@@ -798,7 +816,7 @@
             </div>
           </div>
 
-          <!-- Customer Details Box (Decreased customer info font sizes) -->
+          <!-- Customer Details Box -->
           <div class="row mb-1 p-2 rounded border mx-0 bg-light print-customer-details-box">
             <div class="col-7 ps-1">
               <p class="mb-1"><strong>Cust:</strong> <span class="print-client-name fw-bold">-</span></p>
@@ -817,8 +835,8 @@
             <div class="print-sl-num-block d-none"><strong>Order/Type:</strong> <span class="print-sl-num fw-bold text-danger">-</span></div>
           </div>
 
-          <!-- Printable Special Note Block -->
-          <div class="p-1 mb-1 rounded bg-light border d-none print-note-block" style="font-size: 7.5pt;">
+          <!-- Printable Special Note Block (Semi-Bold) -->
+          <div class="p-1 mb-1 rounded bg-light border d-none print-note-block" style="font-size: 7.5pt; font-weight: 600;">
             <strong>Special Note:</strong> <span class="print-note-text">-</span>
           </div>
 
@@ -838,21 +856,21 @@
           <div class="row justify-content-end mt-1">
             <div class="col-7">
               <table class="table table-sm table-borderless mb-0" style="font-size: 8pt; font-family: 'Courier New', Courier, monospace;">
-                <!-- Total Quantity at the bottom of the calculation section -->
+                <!-- Total Quantity, Subtotal, Shipping, Discount, Grand Total Texts set to Bold -->
                 <tr>
-                  <td>Total Qty:</td>
+                  <td class="fw-bold">Total Qty:</td>
                   <td class="text-end fw-bold print-total-qty">0</td>
                 </tr>
                 <tr>
-                  <td>Subtotal:</td>
+                  <td class="fw-bold">Subtotal:</td>
                   <td class="text-end fw-bold print-subtotal">৳0.00</td>
                 </tr>
                 <tr class="print-shipping-row d-none">
-                  <td>Shipping:</td>
+                  <td class="fw-bold">Shipping:</td>
                   <td class="text-end fw-bold print-shipping">৳0.00</td>
                 </tr>
                 <tr>
-                  <td>Discount:</td>
+                  <td class="fw-bold">Discount:</td>
                   <td class="text-end fw-bold print-discount">৳0.00</td>
                 </tr>
                 <tr class="border-top">
@@ -904,7 +922,7 @@
         pass: "ON112233",
         name: "Online Order (Dhaka Main Branch)",
         address: "Fahim Mansion, Shahjalal Bank Building, 23 Elephant Road, Newmarket 1205, Dhaka",
-        phone: "01886881164, 01842434135",
+        phone: "01842434135",
         isOnlineUser: true,
         companyTitle: "<strong>PATHAN BAZAR</strong> <small class=\"fs-6 fw-normal text-white-50\">(AL-HUDA)</small>",
         printTitle: "<strong>PATHAN BAZAR</strong>",
@@ -915,7 +933,7 @@
         pass: "1111", 
         name: "Dhaka Branch", 
         address: "Fahim Mansion, Shahjalal Bank Building, 23 Elephant Road, Newmarket 1205, Dhaka", 
-        phone: "01886881164, 01842434135",
+        phone: "01842434135",
         isOnlineUser: false,
         companyTitle: "<strong>PATHAN BAZAR</strong> <small class=\"fs-6 fw-normal text-white-50\">(AL-HUDA)</small>",
         printTitle: "<strong>PATHAN BAZAR</strong>",
@@ -955,7 +973,7 @@
         subTitleDisplay: "block",
         logo: "pb.png"
       },
-      "samitex": {
+      "samitextile": {
         pass: "samipassword",
         name: "Sami Textile",
         address: "Shop 122, 1st Floor, Suvasto Aroma, New Market Dhaka 1205",
@@ -976,12 +994,9 @@
     let targetPendingEditInvNum = null;
     let credentialsVisible = false;
 
-    // Strict 11-digit phone number handling
+    // Phone number handling without 11-digit restriction
     function handlePhoneInput(input) {
       input.value = input.value.replace(/\D/g, '');
-      if (input.value.length > 11) {
-        input.value = input.value.slice(0, 11);
-      }
       syncPrintData();
     }
 
@@ -1282,10 +1297,10 @@
         const lineTotal = item.price * item.qty;
         tbody.innerHTML += `
           <tr>
-            <td class="fw-semibold">${item.name}</td>
-            <td class="text-end">৳${item.price.toFixed(2)}</td>
+            <td class="fw-bold">${item.name}</td>
+            <td class="text-end fw-bold">৳${item.price.toFixed(2)}</td>
             <td>
-              <input type="number" class="form-control form-control-sm text-center" value="${item.qty}" min="1" onchange="updateQty(${idx}, this.value)">
+              <input type="number" class="form-control form-control-sm text-center fw-bold" value="${item.qty}" min="1" onchange="updateQty(${idx}, this.value)">
             </td>
             <td class="text-end fw-bold text-primary">৳${lineTotal.toFixed(2)}</td>
             <td class="text-center">
@@ -1369,6 +1384,7 @@
         e.querySelector(".print-shipping").textContent = `৳${shippingVal.toFixed(2)}`;
       });
 
+      // Printable receipt table with bold Item Description, Price, and Qty
       document.querySelectorAll(".print-item-list").forEach(tbody => {
         tbody.innerHTML = "";
         if (currentItems.length === 0) {
@@ -1377,9 +1393,9 @@
           currentItems.forEach(item => {
             tbody.innerHTML += `
               <tr>
-                <td>${item.name}</td>
-                <td class="text-end">৳${item.price.toFixed(2)}</td>
-                <td class="text-center">${item.qty}</td>
+                <td class="fw-bold">${item.name}</td>
+                <td class="text-end fw-bold">৳${item.price.toFixed(2)}</td>
+                <td class="text-center fw-bold">${item.qty}</td>
                 <td class="text-end fw-bold">৳${(item.price * item.qty).toFixed(2)}</td>
               </tr>
             `;
@@ -1460,9 +1476,9 @@
           totalQty += parseInt(it.qty) || 0;
           itemsHtml += `
             <tr>
-              <td>${idx + 1}. ${it.name}</td>
-              <td class="text-end">৳${parseFloat(it.price).toFixed(2)}</td>
-              <td class="text-center">${it.qty}</td>
+              <td class="fw-bold">${idx + 1}. ${it.name}</td>
+              <td class="text-end fw-bold">৳${parseFloat(it.price).toFixed(2)}</td>
+              <td class="text-center fw-bold">${it.qty}</td>
               <td class="text-end fw-bold">৳${(it.price * it.qty).toFixed(2)}</td>
             </tr>
           `;
@@ -1557,11 +1573,6 @@
       }
 
       const phoneVal = document.getElementById("clientPhone").value.trim();
-      if (phoneVal.length > 0 && phoneVal.length !== 11) {
-        alert("Phone number must be exactly 11 digits!");
-        document.getElementById("clientPhone").focus();
-        return;
-      }
 
       const invNum = document.getElementById("invoiceNumber").value;
       const date = document.getElementById("invoiceDate").value;
