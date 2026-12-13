@@ -1,8 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PATHAN BAZAR - Modern Invoice System</title>
-  
- 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pathan Bazar – Smart Invoice Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0f172a}
+.login-container{min-height:100%;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0b1020,#1e1b4b,#0f766e,#312e81);background-size:300% 300%;animation:bgShift 14s ease infinite}
+.login-container::before,.login-container::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 9s ease-in-out infinite}
+.login-container::before{width:380px;height:380px;background:#6366f1;top:-90px;left:-80px}
+.login-container::after{width:340px;height:340px;background:#14b8a6;bottom:-90px;right:-60px;animation-delay:-4s}
+.login-card{position:relative;z-index:1;width:100%;max-width:420px;padding:40px 34px;border-radius:22px;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
+.login-card.shake{animation:shake .45s}
+.logo{width:68px;height:68px;margin:0 auto 14px;display:grid;place-items:center;border-radius:18px;color:#fff;
+  background:linear-gradient(135deg,#4f46e5,#0d9488);box-shadow:0 12px 26px -10px rgba(79,70,229,.7);animation:popIn .8s .2s both}
+.badge{display:inline-block;background:#fbbf24;color:#1c1917;font:600 .7rem 'JetBrains Mono',monospace;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
+h1{font-size:1.35rem;margin:10px 0 4px;color:#1e1b4b;letter-spacing:-.02em;text-align:center}
+.hint{text-align:center;color:#64748b;font-size:.85rem;margin:0 0 26px}
+label{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#4f46e5;margin-bottom:6px}
+.field{margin-bottom:18px;position:relative}
+input{width:100%;padding:13px 14px;font:inherit;border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#0f172a;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus{outline:none;border-color:#6366f1;background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+.pw input{padding-right:48px}
+.eye{position:absolute;right:6px;bottom:6px;width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:#64748b;cursor:pointer;display:grid;place-items:center}
+.eye:hover{background:#eef2ff;color:#4f46e5}
+.eye:focus-visible,.btn:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.btn{position:relative;overflow:hidden;width:100%;padding:14px;border:0;border-radius:12px;font:700 1rem inherit;font-family:inherit;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#4f46e5,#3730a3);transition:transform .15s,box-shadow .25s}
+.btn:hover{box-shadow:0 12px 24px -8px rgba(79,70,229,.6)}.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.75;cursor:wait}
+.spin{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-3px;margin-right:8px}
+.loading .spin{display:inline-block}
+.msg{min-height:20px;margin-top:14px;text-align:center;font-size:.84rem;color:#dc2626;font-weight:600}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+@keyframes bgShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translate(40px,30px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+@keyframes popIn{from{opacity:0;transform:scale(.5)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.brand{text-align:center}
+.logo-img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 10px;border-radius:16px;animation:popIn .8s .2s both}
+.brand .logo{margin:0 auto 10px;font:800 1.5rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em}
+.alhuda{font-weight:700;font-size:.75rem;letter-spacing:.08em;color:#64748b;margin-bottom:10px}
+.credit{text-align:center;color:#94a3b8;font-size:.75rem;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="login-container">
+  <div class="login-card" id="card">
+    <div class="brand">
+      <img src="pb.png" alt="Pathan Bazar logo" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="logo" style="display:none" aria-hidden="true">PB</div>
+      <h1>PATHAN BAZAR</h1>
+      <div class="alhuda">(AL-HUDA)</div>
+      <span class="badge">SMART INVOICE TERMINAL</span>
+    </div>
+    <p class="hint">Please sign in with your credentials</p>
+
+    <form id="form" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="user">Username</label>
+        <input id="user" name="username" type="text" placeholder="username" autocomplete="username" required>
+      </div>
+      <div class="field pw">
+        <label for="pass">Password</label>
+        <input id="pass" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="btn" id="go" type="submit"><span class="spin"></span><span id="goText">Log In</span></button>
+      <div class="msg" id="msg" role="alert" aria-live="polite"></div>
+    </form>
+    <div class="credit">&copy; 2026 Pathan Bazar</div>
+  </div>
+</div>
+
+<script>
+/* ============ CONNECT YOUR OWN LOGIN CHECK HERE ============
+   Return true if the username/password are valid, otherwise false.
+   This file contains no usernames or passwords on purpose.
+   Best practice: check them on a server, not in this file. */
+async function checkCredentials(username, password){
+  return false; // TODO: replace with your own check
+}
+
+/* Runs after a successful login. Put your redirect or "show app" code here. */
+function onLoginSuccess(username){
+  // window.location.href = '/dashboard';
+}
+
+const $ = id => document.getElementById(id);
+const form = $('form'), card = $('card'), msg = $('msg'), go = $('go');
+
+$('eye').addEventListener('click', e => {
+  const show = $('pass').type === 'password';
+  $('pass').type = show ? 'text' : 'password';
+  e.currentTarget.setAttribute('aria-pressed', show);
+  e.currentTarget.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+});
+
+go.addEventListener('pointerdown', e => {
+  const r = go.getBoundingClientRect(), s = Math.max(r.width, r.height), sp = document.createElement('span');
+  sp.className = 'ripple'; sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
+  go.appendChild(sp); setTimeout(() => sp.remove(), 650);
+});
+
+function fail(text){
+  msg.textContent = text;
+  card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault(); msg.textContent = '';
+  const u = $('user').value.trim(), p = $('pass').value;
+  if (!u || !p) return fail('Enter your username and password.');
+  go.disabled = true; go.classList.add('loading'); $('goText').textContent = 'Signing in…';
+  try {
+    const ok = await checkCredentials(u, p);
+    if (ok) { $('goText').textContent = 'Success'; onLoginSuccess(u); return; }
+    fail('Incorrect username or password.');
+  } catch (err) { fail('Something went wrong. Please try again.'); }
+  go.disabled = false; go.classList.remove('loading'); $('goText').textContent = 'Log In';
+});
+</script>
+</body>
+</html>
